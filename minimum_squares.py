@@ -23,13 +23,13 @@ def get_min(n: int, m: int) -> list[tuple]:
                 square_list[j-1][i-1] = square_list[i-1][j-1]
     
     for i in range(3, n+1):
-        for j in range(3, m+1):
+        for j in range(i, m+1):
             g = math.gcd(i, j)
             if g > 1:  # 自明な場合
                 square_list[i-1][j-1] = [
                     (x*g, y) for x, y in square_list[i//g-1][j//g-1]
                 ]
-            else:
+            elif j % i != 0:
                 min_squares = square_list[i-1][j-1]
                 tot = sum(y for _, y in min_squares)
                 for k in range(1, i):
@@ -46,7 +46,10 @@ def get_min(n: int, m: int) -> list[tuple]:
                         tot = update_tot
                 
                 square_list[i-1][j-1] = min_squares
-    
+            
+            if j <= n:
+                square_list[j-1][i-1] = square_list[i-1][j-1]
+
     return [(x*G, y) for x, y in square_list[n-1][m-1]]
 
 
@@ -55,8 +58,10 @@ if __name__ == '__main__':
     import matplotlib.patches as patches
     import matplotlib.cm as cm
 
-    X_init = 314
-    Y_init = 100
+    X_init = 1039#93
+    Y_init = 331#02
+    X_init = 10
+    Y_init = 9
 
     X = X_init
     Y = Y_init
